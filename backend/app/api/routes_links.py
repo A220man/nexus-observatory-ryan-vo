@@ -10,7 +10,7 @@ import io
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
@@ -217,3 +217,14 @@ async def export_links(
 async def list_statuses() -> list[str]:
     """List the possible parse statuses."""
     return [e.value for e in ParseStatus]
+@router.get("/links/{link_id}", response_model=LinkResponse)
+async def get_link_detail(
+    link_id: Annotated[int, Path(title="The ID of the link to retrieve")],
+    session: AsyncSession = Depends(get_session),
+) -> LinkResponse:
+    """Get a single link record by ID."""
+    result = await session.get(LinkRecord, link_id)
+    if not result:
+        raise HTTPException(status_code=404, detail="Link not found")
+    return _row_to_response(result)
+
