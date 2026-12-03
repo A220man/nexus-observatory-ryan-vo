@@ -147,10 +147,12 @@ export function createClient(opts: ClientOptions = {}) {
 
     getLink: (id: number) => request<LinkRecord>(`/api/v1/links/${id}`),
 
-    exportLinks: (format: "json" | "csv" = "json", provider?: string, status?: string) => {
+    exportLinks: (format: "json" | "csv" = "json", provider?: string, status?: string, page?: number, limit?: number) => {
       const params = new URLSearchParams({ format });
       if (provider) params.append("provider", provider);
       if (status) params.append("status", status);
+      if (page !== undefined) params.append("page", String(page));
+      if (limit !== undefined) params.append("limit", String(limit));
       return fetchImpl(`${baseUrl}/api/v1/links/export?${params.toString()}`).then((resp) => {
         if (!resp.ok) {
           throw new ApiError(
@@ -160,7 +162,7 @@ export function createClient(opts: ClientOptions = {}) {
           );
         }
         return resp.blob();
-      });
+      };
     },
 
     // ── statuses ──
