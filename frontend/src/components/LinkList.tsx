@@ -50,6 +50,8 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
         format,
         providerFilter || undefined,
         statusFilter || undefined,
+        page,
+        limit,
       );
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -64,41 +66,6 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
     } finally {
       setIsExporting(false);
     }
-  };
-
-  if (error) {
-    return <p className="link-list link-list--error" role="alert">Error: {error}</p>;
-  }
-
-  const items: LinkRecord[] = data?.items ?? [];
-  const total = data?.total ?? 0;
-  const limit = data?.limit ?? 20;
-  const totalPages = Math.max(1, Math.ceil(total / limit));
-
-  return (
-    <div className="link-list">
-      <header className="link-list__header">
-        <h2>Catalog</h2>
-        <div className="link-list__actions">
-          <button
-            className="btn btn--secondary"
-            onClick={() => handleExport("json")}
-            disabled={isExporting || total === 0}
-            aria-busy={isExporting}
-          >
-            {isExporting ? "Exporting…" : "Export JSON"}
-          </button>
-          <button
-            className="btn btn--secondary"
-            onClick={() => handleExport("csv")}
-            disabled={isExporting || total === 0}
-            aria-busy={isExporting}
-          >
-            {isExporting ? "Exporting…" : "Export CSV"}
-          </button>
-        </div>
-      </header>
-
       <div className="link-list__filters">
         <label className="link-list__filter">
           <span>Provider</span>
