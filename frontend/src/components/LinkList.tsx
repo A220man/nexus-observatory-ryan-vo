@@ -66,6 +66,7 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
     } finally {
       setIsExporting(false);
     }
+}
       <div className="link-list__filters">
         <label className="link-list__filter">
           <span>Provider</span>
