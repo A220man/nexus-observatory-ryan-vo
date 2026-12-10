@@ -162,7 +162,7 @@ export function createClient(opts: ClientOptions = {}) {
           );
         }
         return resp.blob();
-      };
+      })
     },
 
     // ── statuses ──
