@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { LinkRecord, LinkListResponse, ParseStatus, api } from "../api/client";
 
@@ -51,7 +50,7 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
         providerFilter || undefined,
         statusFilter || undefined,
         page,
-        limit,
+        20,
       );
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -66,7 +65,10 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
     } finally {
       setIsExporting(false);
     }
-}
+  };
+
+  return (
+    <div className="link-list">
       <div className="link-list__filters">
         <label className="link-list__filter">
           <span>Provider</span>
@@ -96,7 +98,7 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
 
       {isLoading ? (
         <p className="link-list__loading">Loading…</p>
-      ) : items.length === 0 ? (
+      ) : data?.items.length === 0 ? (
         <p className="link-list__empty">No records yet. Parse a share URL to get started.</p>
       ) : (
         <>
@@ -111,7 +113,7 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
               </tr>
             </thead>
             <tbody>
-              {items.map((item) => (
+              {data?.items.map((item) => (
                 <tr key={item.id}>
                   <td>{item.provider}</td>
                   <td>
@@ -127,7 +129,7 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
             </tbody>
           </table>
 
-          {totalPages > 1 && (
+          {data?.totalPages > 1 && (
             <nav className="link-list__pagination" aria-label="Pagination">
               <button
                 className="btn btn--ghost"
@@ -138,12 +140,12 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
                 Previous
               </button>
               <span className="link-list__page-info">
-                Page {page} of {totalPages} ({total} total)
+                Page {page} of {data?.totalPages ?? 1} ({data?.total ?? 0} total)
               </span>
               <button
                 className="btn btn--ghost"
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                disabled={page === totalPages}
+                onClick={() => setPage((p) => Math.min(data?.totalPages ?? 1, p + 1))}
+                disabled={page >= (data?.totalPages ?? 1)}
                 aria-label="Next page"
               >
                 Next
@@ -155,4 +157,3 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
     </div>
   );
 }
-
