@@ -136,9 +136,8 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
                 aria-label="Previous page"
-              >
-                Previous
-              </button>
+              />
+              <span className="visually-hidden">Previous</span>
               <span className="link-list__page-info">
                 Page {page} of {data?.totalPages ?? 1} ({data?.total ?? 0} total)
               </span>
@@ -147,11 +146,28 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
                 onClick={() => setPage((p) => Math.min(data?.totalPages ?? 1, p + 1))}
                 disabled={page >= (data?.totalPages ?? 1)}
                 aria-label="Next page"
-              >
-                Next
-              </button>
+              />
+              <span className="visually-hidden">Next</span>
             </nav>
           )}
+        <div className="link-list__export">
+          <button
+            className="btn btn--primary"
+            onClick={() => handleExport("json")}
+            disabled={isExporting || data?.total === 0}
+            aria-label="Export JSON"
+          >
+            Export JSON
+          </button>
+          <button
+            className="btn btn--primary"
+            onClick={() => handleExport("csv")}
+            disabled={isExporting || data?.total === 0}
+            aria-label="Export CSV"
+          >
+            Export CSV
+          </button>
+        </div>
         </>
       )}
     </div>
