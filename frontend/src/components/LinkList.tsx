@@ -49,8 +49,6 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
         format,
         providerFilter || undefined,
         statusFilter || undefined,
-        page,
-        20,
       );
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -70,6 +68,7 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
   return (
     <div className="link-list">
       <div className="link-list__filters">
+        <h2 className="link-list__title">Catalog</h2>
         <label className="link-list__filter">
           <span>Provider</span>
           <input
@@ -96,7 +95,11 @@ export default function LinkList({ refreshTrigger = 0 }: LinkListProps) {
         </label>
       </div>
 
-      {isLoading ? (
+      {error ? (
+        <div role="alert" className="link-list__error">
+          <p>Error: {error}</p>
+        </div>
+      ) : isLoading ? (
         <p className="link-list__loading">Loading…</p>
       ) : data?.items.length === 0 ? (
         <p className="link-list__empty">No records yet. Parse a share URL to get started.</p>
